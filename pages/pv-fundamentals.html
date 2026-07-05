@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solar PV Fundamentals — Solaris</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .page-hero {
+      padding: 7rem 0 3rem;
+      background: var(--grad-hero);
+      position: relative;
+    }
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      background: linear-gradient(transparent, var(--deep-navy));
+    }
+    .page-hero h1 { margin-bottom: var(--space-md); }
+    .page-hero p { font-size: 1.1rem; }
+
+    .toc {
+      position: sticky;
+      top: 5rem;
+      align-self: start;
+    }
+    .toc a {
+      display: block;
+      padding: 0.5rem 0 0.5rem 1rem;
+      border-left: 2px solid var(--steel);
+      font-size: 0.85rem;
+      color: var(--muted);
+      transition: all var(--duration);
+    }
+    .toc a:hover, .toc a.active {
+      color: var(--solar-gold);
+      border-color: var(--solar-gold);
+    }
+
+    .content-layout {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: var(--space-3xl);
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .content-layout { grid-template-columns: 1fr; }
+      .toc { position: static; display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-xl); }
+      .toc a { border-left: none; border-bottom: 2px solid var(--steel); padding: 0.4rem 0.8rem; }
+    }
+
+    .concept-box {
+      background: rgba(245,158,11,0.06);
+      border-left: 3px solid var(--solar-gold);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: var(--space-lg) var(--space-xl);
+      margin: var(--space-lg) 0;
+    }
+    .concept-box h4 { color: var(--solar-gold); margin-bottom: var(--space-sm); }
+
+    .analogy {
+      background: rgba(6,182,212,0.06);
+      border-left: 3px solid var(--electric);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: var(--space-lg) var(--space-xl);
+      margin: var(--space-lg) 0;
+    }
+    .analogy h4 { color: var(--electric); margin-bottom: var(--space-sm); }
+
+    .interactive-demo {
+      background: var(--slate);
+      border-radius: var(--radius-lg);
+      padding: var(--space-2xl);
+      margin: var(--space-xl) 0;
+    }
+    .interactive-demo h4 {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--solar-gold);
+      margin-bottom: var(--space-lg);
+    }
+
+    .panel-comparison {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-lg);
+    }
+    .panel-type {
+      background: var(--deep-navy);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-md);
+      padding: var(--space-xl);
+      text-align: center;
+      transition: all var(--duration);
+    }
+    .panel-type:hover {
+      border-color: var(--solar-gold);
+      transform: translateY(-2px);
+    }
+    .panel-type__visual {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto var(--space-md);
+      border-radius: var(--radius-sm);
+    }
+    .panel-type h4 { margin-bottom: var(--space-sm); font-size: 1rem; }
+    .panel-type .eff { font-family: var(--font-mono); font-size: 1.4rem; color: var(--solar-gold); font-weight: 700; }
+    .panel-type .eff-label { font-size: 0.75rem; color: var(--muted); }
+
+    canvas { border-radius: var(--radius-md); }
+
+    .next-module {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--slate);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius-lg);
+      padding: var(--space-2xl);
+      margin-top: var(--space-3xl);
+      transition: all var(--duration) var(--ease-out);
+    }
+    .next-module:hover {
+      border-color: var(--solar-gold);
+      transform: translateY(-2px);
+    }
+    .next-module .eyebrow { margin-bottom: var(--space-xs); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav scrolled" role="navigation">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__logo">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14" cy="14" r="6" fill="#F59E0B"/>
+          <g stroke="#F59E0B" stroke-width="2" stroke-linecap="round">
+            <line x1="14" y1="1" x2="14" y2="5"/><line x1="14" y1="23" x2="14" y2="27"/>
+            <line x1="1" y1="14" x2="5" y2="14"/><line x1="23" y1="14" x2="27" y2="14"/>
+            <line x1="4.8" y1="4.8" x2="7.6" y2="7.6"/><line x1="20.4" y1="20.4" x2="23.2" y2="23.2"/>
+            <line x1="4.8" y1="23.2" x2="7.6" y2="20.4"/><line x1="20.4" y1="7.6" x2="23.2" y2="4.8"/>
+          </g>
+        </svg>
+        Solaris
+      </a>
+      <ul class="nav__links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="pv-fundamentals.html" class="active">Solar PV</a></li>
+        <li><a href="battery-storage.html">Batteries</a></li>
+        <li><a href="grid-economics.html">Grid &amp; Economics</a></li>
+        <li><a href="simulator.html" class="nav__cta">Simulator</a></li>
+      </ul>
+      <button class="nav__toggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a>
+        <span>›</span>
+        <span style="color: var(--light);">Solar PV Fundamentals</span>
+      </div>
+      <p class="eyebrow" style="margin-bottom: var(--space-sm);">Module 01</p>
+      <h1>Solar PV <span style="color: var(--solar-gold);">Fundamentals</span></h1>
+      <p>From "what is a volt?" to designing a complete solar system. No prerequisites — start here if you've never studied electricity.</p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="content-layout">
+
+        <!-- TABLE OF CONTENTS -->
+        <aside class="toc">
+          <a href="#electricity" class="active">Electricity Basics</a>
+          <a href="#photovoltaic">The PV Effect</a>
+          <a href="#cell-structure">Cell Structure</a>
+          <a href="#panel-types">Panel Types</a>
+          <a href="#iv-curves">I-V Curves</a>
+          <a href="#system-design">System Design</a>
+          <a href="#calculator">Output Calculator</a>
+        </aside>
+
+        <!-- CONTENT -->
+        <main>
+
+          <!-- ===== SECTION 1: ELECTRICITY BASICS ===== -->
+          <div id="electricity" class="animate-in" style="margin-bottom: var(--space-4xl);">
+            <h2 style="margin-bottom: var(--space-xl);">What Is Electricity?</h2>
+
+            <p style="margin-bottom: var(--space-lg);">Before we touch solar panels, we need to understand what they produce. Electricity is the flow of tiny particles called <strong style="color: var(--white);">electrons</strong> through a material (usually a metal wire). That's it — at its core, electricity is just moving electrons.</p>
+
+            <div class="analogy">
+              <h4>💧 The Water Analogy</h4>
+              <p>Think of electricity like water flowing through pipes. This analogy works surprisingly well for all the key concepts, and we'll use it throughout.</p>
+            </div>
+
+            <h3 style="margin: var(--space-2xl) 0 var(--space-lg);">The Four Fundamentals</h3>
+
+            <div class="concept-box">
+              <h4>Voltage (V) — "Water Pressure"</h4>
+              <p>Voltage is the <em>force</em> that pushes electrons through a wire. Like water pressure in a pipe — higher pressure means more force pushing the water. Measured in <strong style="color:var(--white)">Volts (V)</strong>. A standard wall socket in Spain delivers 230V. A USB charger delivers 5V. A solar cell produces about 0.5–0.7V.</p>
+            </div>
+
+            <div class="concept-box">
+              <h4>Current (I) — "Water Flow Rate"</h4>
+              <p>Current is <em>how many</em> electrons flow past a point per second. Like measuring liters per minute through a pipe. Measured in <strong style="color:var(--white)">Amperes or Amps (A)</strong>. Your phone charger draws about 1–2A. A solar panel might produce 8–10A in full sun.</p>
+            </div>
+
+            <div class="concept-box">
+              <h4>Resistance (R) — "Pipe Narrowness"</h4>
+              <p>Resistance is how much a material <em>opposes</em> the flow of electrons. A narrow pipe resists water flow; a thin wire resists electron flow. Measured in <strong style="color:var(--white)">Ohms (Ω)</strong>. Copper has very low resistance (good conductor). Rubber has extremely high resistance (insulator).</p>
+            </div>
+
+            <div class="concept-box">
+              <h4>Power (P) — "Useful Work"</h4>
+              <p>Power is the <em>rate</em> at which electrical energy is used or produced. It's what actually lights your bulb, heats your oven, or charges your car. Measured in <strong style="color:var(--white)">Watts (W)</strong>. An LED bulb uses 10W. An air conditioner uses 1,000–3,000W. A solar panel typically produces 350–550W.</p>
+            </div>
+
+            <h3 style="margin: var(--space-2xl) 0 var(--space-lg);">The Key Relationships</h3>
+
+            <div class="formula">P = V × I &nbsp;&nbsp;&nbsp; (Power = Voltage × Current)</div>
+            <p style="margin-bottom: var(--space-md);">A 400W solar panel producing 40V delivers 10A of current (400 = 40 × 10).</p>
+
+            <div class="formula">V = I × R &nbsp;&nbsp;&nbsp; (Ohm's Law)</div>
+            <p style="margin-bottom: var(--space-md);">This is the most fundamental equation in all of electrical engineering. Voltage equals current times resistance.</p>
+
+            <div class="concept-box">
+              <h4>Energy vs Power — The Crucial Difference</h4>
+              <p><strong style="color:var(--white)">Power (W)</strong> is instantaneous — how fast energy flows right now. <strong style="color:var(--white)">Energy (Wh or kWh)</strong> is cumulative — how much total energy flowed over time. A 400W panel running for 5 hours produces 400 × 5 = 2,000 Wh = <strong style="color:var(--white)">2 kWh</strong> of energy. Your electricity bill charges you per kWh — that's the unit of energy you're buying.</p>
+            </div>
+
+            <!-- Interactive Ohm's Law Calculator -->
+            <div class="interactive-demo" id="ohms-law-demo">
+              <h4>⚡ Interactive: Ohm's Law Calculator</h4>
+              <p style="margin-bottom: var(--space-lg); font-size: 0.9rem;">Adjust any two values to calculate the third. Watch how voltage, current, and resistance relate to each other.</p>
+
+              <div class="teach-block__split">
+                <div>
+                  <div class="control-group">
+                    <label>Voltage (V): <span id="v-val" class="value-display">12</span> V</label>
+                    <input type="range" id="voltage-slider" min="1" max="240" value="12" step="1">
+                  </div>
+                  <div class="control-group">
+                    <label>Resistance (Ω): <span id="r-val" class="value-display">6</span> Ω</label>
+                    <input type="range" id="resistance-slider" min="1" max="100" value="6" step="1">
+                  </div>
+                  <div class="stat-row" style="margin-top: var(--space-lg);">
+                    <div class="stat-box">
+                      <div class="stat-box__value" id="current-result">2.0</div>
+                      <div class="stat-box__label">Current (Amps)</div>
+                    </div>
+                    <div class="stat-box">
+                      <div class="stat-box__value" id="power-result" style="color: var(--solar-gold);">24.0</div>
+                      <div class="stat-box__label">Power (Watts)</div>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <!-- Water pipe visual -->
+                  <div class="diagram-container">
+                    <svg viewBox="0 0 300 200" id="ohm-svg">
+                      <!-- Pipe -->
+                      <rect x="20" y="70" width="260" height="60" rx="30" fill="none" stroke="#334155" stroke-width="3"/>
+                      <!-- Water flow -->
+                      <g id="water-flow">
+                        <circle cx="60" cy="100" r="5" fill="#06B6D4" opacity="0.7">
+                          <animate attributeName="cx" from="40" to="260" dur="2s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="120" cy="100" r="5" fill="#06B6D4" opacity="0.7">
+                          <animate attributeName="cx" from="40" to="260" dur="2s" begin="0.5s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="180" cy="100" r="5" fill="#06B6D4" opacity="0.7">
+                          <animate attributeName="cx" from="40" to="260" dur="2s" begin="1s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="240" cy="100" r="5" fill="#06B6D4" opacity="0.7">
+                          <animate attributeName="cx" from="40" to="260" dur="2s" begin="1.5s" repeatCount="indefinite"/>
+                        </circle>
+                      </g>
+                      <!-- Narrow section (resistance) -->
+                      <rect id="resistance-visual" x="130" y="80" width="40" height="40" rx="20" fill="var(--steel)" stroke="#64748B" stroke-width="2"/>
+                      <!-- Labels -->
+                      <text x="30" y="55" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">Pressure</text>
+                      <text x="30" y="168" fill="#06B6D4" font-family="JetBrains Mono" font-size="10" id="flow-label">Flow: 2.0 A</text>
+                      <text x="135" y="55" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">Resistance</text>
+                      <text x="200" y="168" fill="#F59E0B" font-family="JetBrains Mono" font-size="10" id="power-label">Power: 24 W</text>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h3 style="margin: var(--space-2xl) 0 var(--space-lg);">AC vs DC — Two Types of Current</h3>
+            <p style="margin-bottom: var(--space-md);"><strong style="color:var(--white)">DC (Direct Current)</strong> flows in one direction, like water in a river. Batteries and solar panels produce DC.</p>
+            <p style="margin-bottom: var(--space-md);"><strong style="color:var(--white)">AC (Alternating Current)</strong> rapidly switches direction — 50 times per second in Europe (50 Hz). The grid, your wall sockets, and most appliances use AC because it's more efficient to transmit over long distances.</p>
+            <p>This is why solar systems need an <strong style="color:var(--white)">inverter</strong> — it converts the DC from your panels into AC that your home and the grid can use. We'll cover inverters in detail in the System Design section.</p>
+          </div>
+
+          <!-- ===== SECTION 2: THE PHOTOVOLTAIC EFFECT ===== -->
+          <div id="photovoltaic" class="animate-in" style="margin-bottom: var(--space-4xl);">
+            <h2 style="margin-bottom: var(--space-xl);">The Photovoltaic Effect</h2>
+
+            <p style="margin-bottom: var(--space-lg);">Now for the magic: how does sunlight become electricity? The answer is the <strong style="color:var(--white)">photovoltaic effect</strong> — discovered in 1839 by French physicist Edmond Becquerel when he was just 19 years old.</p>
+
+            <div class="concept-box">
+              <h4>The Core Idea</h4>
+              <p>Certain materials release electrons when light hits them. If you arrange the material cleverly, those freed electrons flow in one direction — creating an electric current. Sunlight in, electricity out.</p>
+            </div>
+
+            <h3 style="margin: var(--space-2xl) 0 var(--space-lg);">Step by Step: Sunlight to Electricity</h3>
+
+            <p style="margin-bottom: var(--space-md);"><strong style="color:var(--solar-gold)">1. Photons arrive.</strong> Sunlight is made of tiny packets of energy called photons. Different colors of light carry different amounts of energy — blue photons carry more than red ones.</p>
+
+            <p style="margin-bottom: var(--space-md);"><strong style="color:var(--solar-gold)">2. Photon hits silicon atom.</strong> The solar cell is made of silicon (the same element in beach sand, refined to extreme purity). When a photon with enough energy strikes a silicon atom, it knocks an electron free from the atom's outer shell.</p>
+
+            <p style="margin-bottom: var(--space-md);"><strong style="color:var(--solar-gold)">3. Electron is freed.</strong> The freed electron leaves behind a "hole" — a positive charge vacancy. Now you have a free negative charge (electron) and a positive charge (hole).</p>
+
+            <p style="margin-bottom: var(--space-md);"><strong style="color:var(--solar-gold)">4. Electric field separates them.</strong> The solar cell is designed with a built-in electric field (we'll see how in the next section). This field acts like a one-way gate — it pushes electrons one direction and holes the other direction.</p>
+
+            <p style="margin-bottom: var(--space-md);"><strong style="color:var(--solar-gold)">5. Current flows.</strong> Connect a wire between the two sides, and electrons flow through it — that's your electric current doing useful work (lighting a bulb, charging a battery).</p>
+
+            <div class="concept-box">
+              <h4>The Band Gap — Why Not All Light Works</h4>
+              <p>Silicon has a <strong style="color:var(--white)">band gap</strong> of 1.12 eV (electron-volts). Photons with energy below this can't free electrons — they pass right through or become heat. Photons above this threshold free an electron, but any excess energy above 1.12 eV is wasted as heat. This is why silicon panels can't convert 100% of sunlight — the theoretical maximum for a single-junction silicon cell is about <strong style="color:var(--white)">33.7%</strong> (the Shockley-Queisser limit).</p>
+            </div>
+
+            <div class="analogy">
+              <h4>🎱 Think of it like a pool table</h4>
+              <p>Imagine electrons are billiard balls stuck in shallow pockets (atoms). Photons are the cue ball. If the cue ball (photon) doesn't have enough speed (energy), it can't knock the billiard ball out of the pocket. If it has way too much speed, the extra energy is wasted — the ball only needed enough to leave the pocket. The pocket depth is the "band gap."</p>
+            </div>
+          </div>
+
+          <!-- ===== SECTION 3: CELL STRUCTURE ===== -->
+          <div id="cell-structure" class="animate-in" style="margin-bottom: var(--space-4xl);">
+            <h2 style="margin-bottom: var(--space-xl);">Inside a Solar Cell: The P-N Junction</h2>
+
+            <p style="margin-bottom: var(--space-lg);">The "clever arrangement" that creates the one-way gate for electrons is called a <strong style="color:var(--white)">P-N junction</strong>. It's the heart of every solar cell — and also every LED, transistor, and computer chip.</p>
+
+            <h3 style="margin: var(--space-xl) 0 var(--space-lg);">Doping: Adding Impurities on Purpose</h3>
+
+            <p style="margin-bottom: var(--space-md);">Pure silicon is a poor conductor. But if you add tiny amounts of other elements, you can control its electrical behavior:</p>
+
+            <div class="teach-block__split" style="margin: var(--space-lg) 0;">
+              <div class="concept-box" style="margin: 0;">
+                <h4>N-Type Silicon (Negative)</h4>
+                <p>Add <strong style="color:var(--white)">phosphorus</strong> atoms (5 outer electrons vs silicon's 4). The extra electron is loosely bound and free to move. Result: material with extra free negative charges.</p>
+              </div>
+              <div class="concept-box" style="margin: 0; border-color: var(--electric);">
+                <h4 style="color: var(--electric);">P-Type Silicon (Positive)</h4>
+                <p>Add <strong style="color:var(--white)">boron</strong> atoms (3 outer electrons vs silicon's 4). The missing electron creates a "hole" — a positive charge vacancy that other electrons can hop into. Result: material with extra positive charges.</p>
+              </div>
+            </div>
+
+            <h3 style="margin: var(--space-2xl) 0 var(--space-lg);">The Junction: Where the Magic Happens</h3>
+
+            <p style="margin-bottom: var(--space-md);">Stack N-type on top of P-type. Where they meet, electrons from the N-side drift to the P-side and fill some holes. This creates a thin <strong style="color:var(--white)">depletion zone</strong> — a region with no free charges but a strong built-in electric field pointing from N to P.</p>
+
+            <p style="margin-bottom: var(--space-md);">This electric field is your one-way gate. When a photon creates an electron-hole pair near the junction, the field sweeps the electron to the N-side and the hole to the P-side. Connect a wire from N-side to P-side through a load (like a light bulb), and current flows.</p>
+
+            <!-- Interactive P-N Junction Diagram -->
+            <div class="interactive-demo">
+              <h4>🔬 Interactive: P-N Junction Solar Cell</h4>
+              <p style="margin-bottom: var(--space-lg); font-size: 0.9rem;">Click "Send Photon" to watch the photovoltaic effect in action. See how photons free electrons that flow through the external circuit.</p>
+              <div style="text-align:center;">
+                <canvas id="pn-canvas" width="700" height="380" style="width:100%; max-width:700px; background: rgba(0,0,0,0.3); border-radius: var(--radius-md);"></canvas>
+                <div style="margin-top: var(--space-md); display: flex; gap: var(--space-md); justify-content: center; flex-wrap:wrap;">
+                  <button class="btn btn--primary btn--sm" id="send-photon-btn">☀️ Send Photon</button>
+                  <button class="btn btn--outline btn--sm" id="auto-photon-btn">Auto Mode</button>
+                  <div class="stat-box" style="padding: 0.5rem 1rem; display:inline-flex; align-items:center; gap: 0.5rem;">
+                    <span style="font-size:0.75rem; color:var(--muted);">Electrons collected:</span>
+                    <span id="electron-count" style="font-family:var(--font-mono); color:var(--solar-gold); font-weight:700;">0</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h3 style="margin: var(--space-2xl) 0 var(--space-lg);">From Cell to Panel</h3>
+            <p style="margin-bottom: var(--space-md);">A single solar cell produces only about <strong style="color:var(--white)">0.5–0.7V</strong> and a few watts. To get useful power, cells are connected:</p>
+            <p style="margin-bottom: var(--space-md);"><strong style="color: var(--solar-gold);">In series</strong> (daisy-chain): Voltages add up. 60 cells × 0.6V = 36V. This is how panels reach usable voltages.</p>
+            <p style="margin-bottom: var(--space-md);"><strong style="color: var(--solar-gold);">In parallel:</strong> Currents add up. Used when you need more amperage.</p>
+            <p>A typical residential panel has <strong style="color:var(--white)">60 or 72 cells</strong> connected in series, enclosed in tempered glass with an aluminum frame and weatherproof backsheet. This assembly is the "solar panel" or "solar module" you see on rooftops.</p>
+          </div>
+
+          <!-- ===== SECTION 4: PANEL TYPES ===== -->
+          <div id="panel-types" class="animate-in" style="margin-bottom: var(--space-4xl);">
+            <h2 style="margin-bottom: var(--space-xl);">Types of Solar Panels</h2>
+            <p style="margin-bottom: var(--space-xl);">Not all panels are created equal. The manufacturing process, silicon structure, and cell architecture all affect efficiency, cost, and performance.</p>
+
+            <div class="panel-comparison">
+              <div class="panel-type">
+                <div class="panel-type__visual" style="background: linear-gradient(135deg, #1a1a2e, #16213e); display:grid; grid-template-columns: repeat(3,1fr); gap:2px; padding:8px;">
+                  <div style="background:#0a0a1a; border-radius:2px;"></div>
+                  <div style="background:#0a0a1a; border-radius:2px;"></div>
+                  <div style="background:#0a0a1a; border-radius:2px;"></div>
+                  <div style="background:#0a0a1a; border-radius:2px;"></div>
+                  <div style="background:#0a0a1a; border-radius:2px;"></div>
+                  <div style="background:#0a0a1a; border-radius:2px;"></div>
+                  <div style="background:#0a0a1a; border-radius:2px;"></div>
+                  <div style="background:#0a0a1a; border-radius:2px;"></div>
+                  <div style="background:#0a0a1a; border-radius:2px;"></div>
+                </div>
+                <h4>Monocrystalline</h4>
+                <div class="eff">20–24%</div>
+                <div class="eff-label">efficiency</div>
+                <p style="font-size:0.8rem; color:var(--muted); margin-top:var(--space-sm);">Single crystal structure. Highest efficiency, premium cost. Black appearance. Most popular for residential. 25–30 year lifespan.</p>
+              </div>
+
+              <div class="panel-type">
+                <div class="panel-type__visual" style="background: linear-gradient(135deg, #1e3a5f, #1a4a7a); display:grid; grid-template-columns: repeat(3,1fr); gap:2px; padding:8px;">
+                  <div style="background:linear-gradient(45deg,#0d2847,#15406d); border-radius:2px;"></div>
+                  <div style="background:linear-gradient(135deg,#0d2847,#15406d); border-radius:2px;"></div>
+                  <div style="background:linear-gradient(90deg,#0d2847,#15406d); border-radius:2px;"></div>
+                  <div style="background:linear-gradient(0deg,#0d2847,#15406d); border-radius:2px;"></div>
+                  <div style="background:linear-gradient(45deg,#15406d,#0d2847); border-radius:2px;"></div>
+                  <div style="background:linear-gradient(135deg,#15406d,#0d2847); border-radius:2px;"></div>
+                  <div style="background:linear-gradient(90deg,#15406d,#0d2847); border-radius:2px;"></div>
+                  <div style="background:linear-gradient(0deg,#15406d,#0d2847); border-radius:2px;"></div>
+                  <div style="background:linear-gradient(45deg,#0d2847,#15406d); border-radius:2px;"></div>
+                </div>
+                <h4>Polycrystalline</h4>
+                <div class="eff">16–18%</div>
+                <div class="eff-label">efficiency</div>
+                <p style="font-size:0.8rem; color:var(--muted); margin-top:var(--space-sm);">Multiple crystal fragments. Lower cost, lower efficiency. Blue speckled look. Being phased out in favor of mono. Good budget option.</p>
+              </div>
+
+              <div class="panel-type">
+                <div class="panel-type__visual" style="background: linear-gradient(135deg, #2d1b36, #1a1128); border-radius:var(--radius-sm);"></div>
+                <h4>Thin-Film</h4>
+                <div class="eff">11–15%</div>
+                <div class="eff-label">efficiency</div>
+                <p style="font-size:0.8rem; color:var(--muted); margin-top:var(--space-sm);">Flexible, lightweight. CdTe or CIGS chemistry. Great for curved surfaces and large-scale farms. Lower efficiency per area but cheaper per watt.</p>
+              </div>
+
+              <div class="panel-type">
+                <div class="panel-type__visual" style="background: linear-gradient(135deg, #1a1a2e, #16213e); display:grid; grid-template-columns: repeat(3,1fr); gap:2px; padding:8px; position:relative;">
+                  <div style="background:#0a0a1a; border-radius:2px;"></div>
+                  <div style="background:#0a0a1a; border-radius:2px;"></div>
+                  <div style="background:#0a0a1a; border-radius:2px;"></div>
+                  <div style="background:#0a0a1a; border-radius:2px;"></div>
+                  <div style="background:#0a0a1a; border-radius:2px;"></div>
+                  <div style="background:#0a0a1a; border-radius:2px;"></div>
+                  <div style="background:#0a0a1a; border-radius:2px;"></div>
+                  <div style="background:#0a0a1a; border-radius:2px;"></div>
+                  <div style="background:#0a0a1a; border-radius:2px;"></div>
+                  <div style="position:absolute;inset:0;background:linear-gradient(transparent 60%, rgba(245,158,11,0.15));border-radius:var(--radius-sm);"></div>
+                </div>
+                <h4>Bifacial</h4>
+                <div class="eff">22–27%</div>
+                <div class="eff-label">effective efficiency</div>
+                <p style="font-size:0.8rem; color:var(--muted); margin-top:var(--space-sm);">Captures light from both sides — reflected light from ground boosts output 5–30%. Premium technology, ideal for commercial and ground-mount.</p>
+              </div>
+            </div>
+
+            <h3 style="margin: var(--space-2xl) 0 var(--space-lg);">Advanced Cell Architectures</h3>
+            <p style="margin-bottom: var(--space-md);">Beyond the basic types, modern manufacturing uses advanced cell designs to push efficiency higher:</p>
+            <p style="margin-bottom: var(--space-md);"><strong style="color:var(--solar-gold)">PERC (Passivated Emitter Rear Contact)</strong> — Adds a reflective layer behind the cell to capture photons that pass through the first time. Now the industry standard, adding 1–2% efficiency over standard cells.</p>
+            <p style="margin-bottom: var(--space-md);"><strong style="color:var(--solar-gold)">HJT (Heterojunction)</strong> — Combines crystalline silicon with thin amorphous silicon layers. Excellent temperature performance and very low degradation (~0.25%/year). Premium segment.</p>
+            <p style="margin-bottom: var(--space-md);"><strong style="color:var(--solar-gold)">TOPCon (Tunnel Oxide Passivated Contact)</strong> — Ultra-thin tunnel oxide layer reduces electrical losses. The leading next-gen technology, achieving 24%+ efficiency in mass production.</p>
+            <p><strong style="color:var(--solar-gold)">Perovskite Tandem (Emerging)</strong> — Stacks a perovskite layer on top of silicon to capture different parts of the light spectrum. Lab efficiencies above 33%. Not yet commercially available but expected within 5 years.</p>
+          </div>
+
+          <!-- ===== SECTION 5: I-V CURVES ===== -->
+          <div id="iv-curves" class="animate-in" style="margin-bottom: var(--space-4xl);">
+            <h2 style="margin-bottom: var(--space-xl);">I-V Curves: The DNA of a Solar Panel</h2>
+
+            <p style="margin-bottom: var(--space-lg);">Every solar panel has a characteristic <strong style="color:var(--white)">I-V curve</strong> (Current-Voltage curve) that describes its behavior under specific conditions. Understanding this curve is essential for system design.</p>
+
+            <div class="concept-box">
+              <h4>Key Points on the Curve</h4>
+              <p><strong style="color:var(--white)">I<sub>SC</sub> (Short-Circuit Current)</strong> — Maximum current when voltage is zero (terminals shorted). Typically 8–12A for residential panels.</p>
+              <p style="margin-top:var(--space-sm);"><strong style="color:var(--white)">V<sub>OC</sub> (Open-Circuit Voltage)</strong> — Maximum voltage when current is zero (no load). Typically 36–48V for a 60-cell panel.</p>
+              <p style="margin-top:var(--space-sm);"><strong style="color:var(--white)">MPP (Maximum Power Point)</strong> — The voltage-current combination that produces the most power. This is where your inverter tries to operate (using MPPT tracking).</p>
+              <p style="margin-top:var(--space-sm);"><strong style="color:var(--white)">Fill Factor (FF)</strong> — How "square" the curve is. FF = (V<sub>MPP</sub> × I<sub>MPP</sub>) / (V<sub>OC</sub> × I<sub>SC</sub>). Good panels have FF > 0.75.</p>
+            </div>
+
+            <!-- Interactive I-V Curve -->
+            <div class="interactive-demo">
+              <h4>📊 Interactive: I-V and P-V Curves</h4>
+              <p style="margin-bottom: var(--space-lg); font-size: 0.9rem;">Adjust irradiance (sunlight intensity) and temperature to see how the I-V curve changes. The orange dot marks the Maximum Power Point.</p>
+
+              <div class="teach-block__split">
+                <div>
+                  <div class="control-group">
+                    <label>Irradiance: <span id="irr-val" class="value-display">1000</span> W/m²</label>
+                    <input type="range" id="irr-slider" min="200" max="1200" value="1000" step="50">
+                  </div>
+                  <div class="control-group">
+                    <label>Cell Temperature: <span id="temp-val" class="value-display">25</span> °C</label>
+                    <input type="range" id="temp-slider" min="10" max="70" value="25" step="1">
+                  </div>
+                  <div class="stat-row" style="margin-top: var(--space-lg);">
+                    <div class="stat-box">
+                      <div class="stat-box__value" id="isc-display">10.5</div>
+                      <div class="stat-box__label">I<sub>SC</sub> (A)</div>
+                    </div>
+                    <div class="stat-box">
+                      <div class="stat-box__value" id="voc-display">42.0</div>
+                      <div class="stat-box__label">V<sub>OC</sub> (V)</div>
+                    </div>
+                    <div class="stat-box">
+                      <div class="stat-box__value" id="pmax-display" style="color:var(--solar-gold);">350</div>
+                      <div class="stat-box__label">P<sub>MAX</sub> (W)</div>
+                    </div>
+                  </div>
+                  <div class="stat-row" style="margin-top: var(--space-md);">
+                    <div class="stat-box">
+                      <div class="stat-box__value" id="vmpp-display">34.0</div>
+                      <div class="stat-box__label">V<sub>MPP</sub> (V)</div>
+                    </div>
+                    <div class="stat-box">
+                      <div class="stat-box__value" id="impp-display">10.3</div>
+                      <div class="stat-box__label">I<sub>MPP</sub> (A)</div>
+                    </div>
+                    <div class="stat-box">
+                      <div class="stat-box__value" id="ff-display">0.79</div>
+                      <div class="stat-box__label">Fill Factor</div>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <canvas id="iv-canvas" width="500" height="350" style="width:100%; background: rgba(0,0,0,0.3); border-radius: var(--radius-md);"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <p style="margin-top: var(--space-lg);"><strong style="color:var(--white)">Key takeaway:</strong> As temperature rises, voltage drops significantly but current barely changes — net power decreases. Hot climates actually reduce solar output per panel, which is why temperature coefficients matter in system design.</p>
+          </div>
+
+          <!-- ===== SECTION 6: SYSTEM DESIGN ===== -->
+          <div id="system-design" class="animate-in" style="margin-bottom: var(--space-4xl);">
+            <h2 style="margin-bottom: var(--space-xl);">System Design: Panels to Power</h2>
+
+            <p style="margin-bottom: var(--space-lg);">A solar panel alone doesn't power your home. You need a complete system with several components working together.</p>
+
+            <h3 style="margin: var(--space-xl) 0 var(--space-lg);">Essential Components</h3>
+
+            <div class="grid grid--2" style="margin-bottom: var(--space-2xl);">
+              <div class="concept-box" style="margin:0;">
+                <h4>Inverter — The Translator</h4>
+                <p>Converts DC from panels to AC for your home. Three types:</p>
+                <p style="margin-top:var(--space-sm);"><strong style="color:var(--white)">String Inverter:</strong> One central box for all panels. Cheapest, but entire string affected if one panel is shaded.</p>
+                <p style="margin-top:var(--space-sm);"><strong style="color:var(--white)">Microinverter:</strong> One tiny inverter per panel. Each panel independent. Best for partial shading. Higher cost.</p>
+                <p style="margin-top:var(--space-sm);"><strong style="color:var(--white)">Power Optimizer + String Inverter:</strong> Hybrid approach. Optimizers on each panel feed into a central inverter. Good balance of cost and performance.</p>
+              </div>
+              <div class="concept-box" style="margin:0; border-color: var(--electric);">
+                <h4 style="color:var(--electric)">MPPT — Maximum Power Point Tracking</h4>
+                <p>The I-V curve's maximum power point shifts constantly with changing sunlight and temperature. MPPT is an algorithm built into inverters that continuously adjusts the operating voltage to extract maximum power.</p>
+                <p style="margin-top:var(--space-sm);">It samples the I-V curve hundreds of times per second and adjusts to stay at peak power. Without MPPT, you'd lose 20–30% of potential output.</p>
+              </div>
+            </div>
+
+            <h3 style="margin: var(--space-xl) 0 var(--space-lg);">Degradation: Panels Age Slowly</h3>
+            <p style="margin-bottom: var(--space-md);">Solar panels don't suddenly stop working — they gradually lose efficiency over time. Industry standard guarantees promise at least <strong style="color:var(--white)">80% of original output after 25 years</strong>. Modern panels typically degrade at about 0.3–0.5% per year after an initial 1–2% drop in the first year (Light-Induced Degradation, LID).</p>
+
+            <div class="formula">Year N Output = Original Output × (1 - 0.02) × (0.997)^(N-1)</div>
+            <p>For a 400W panel: Year 1 = 392W, Year 10 = 380W, Year 25 = 358W.</p>
+
+            <h3 style="margin: var(--space-2xl) 0 var(--space-lg);">Temperature Coefficient</h3>
+            <p style="margin-bottom: var(--space-md);">Panel specs are measured at 25°C (STC — Standard Test Conditions). In Madrid's summer, cell temperatures can reach 60–70°C. The temperature coefficient tells you how much power drops per degree above 25°C.</p>
+            <p>A typical coefficient is <strong style="color:var(--white)">-0.35%/°C</strong>. At 65°C (40°C above STC): power drops by 40 × 0.35% = <strong style="color:var(--white)">14% loss</strong>. A 400W panel produces only ~344W at peak summer temperatures. This matters enormously for system sizing in Spain.</p>
+          </div>
+
+          <!-- ===== SECTION 7: OUTPUT CALCULATOR ===== -->
+          <div id="calculator" class="animate-in" style="margin-bottom: var(--space-3xl);">
+            <h2 style="margin-bottom: var(--space-xl);">Solar Output Calculator</h2>
+            <p style="margin-bottom: var(--space-lg);">Estimate how much energy a solar installation will produce per year. Adjust the parameters to match your scenario.</p>
+
+            <div class="interactive-demo">
+              <h4>🧮 Annual Solar Production Estimator</h4>
+
+              <div class="teach-block__split">
+                <div>
+                  <div class="control-group">
+                    <label>Number of Panels</label>
+                    <input type="number" id="calc-panels" value="10" min="1" max="200">
+                  </div>
+                  <div class="control-group">
+                    <label>Panel Wattage (W)</label>
+                    <input type="number" id="calc-wattage" value="400" min="100" max="700" step="10">
+                  </div>
+                  <div class="control-group">
+                    <label>Peak Sun Hours per Day</label>
+                    <input type="range" id="calc-sun" min="2" max="8" value="5.5" step="0.1">
+                    <span class="value-display" id="sun-val">5.5 hrs</span>
+                    <p style="font-size:0.75rem; color:var(--muted); margin-top:4px;">Madrid avg: ~5.5h | Northern Europe: ~3h | Sahara: ~7h</p>
+                  </div>
+                  <div class="control-group">
+                    <label>System Efficiency (%)</label>
+                    <input type="range" id="calc-eff" min="60" max="95" value="82" step="1">
+                    <span class="value-display" id="eff-val">82%</span>
+                    <p style="font-size:0.75rem; color:var(--muted); margin-top:4px;">Accounts for inverter loss, wiring, dust, shading, temperature</p>
+                  </div>
+                  <div class="control-group">
+                    <label>Electricity Price (€/kWh)</label>
+                    <input type="number" id="calc-price" value="0.18" min="0.01" max="0.50" step="0.01">
+                  </div>
+                  <div class="control-group">
+                    <label>Grid CO₂ Factor (g CO₂/kWh)</label>
+                    <input type="number" id="calc-co2" value="200" min="50" max="800" step="10">
+                    <p style="font-size:0.75rem; color:var(--muted); margin-top:4px;">Spain avg: ~200g | Germany: ~350g | France: ~60g</p>
+                  </div>
+                </div>
+
+                <div>
+                  <div style="background: rgba(0,0,0,0.3); border-radius: var(--radius-md); padding: var(--space-xl);">
+                    <h4 style="color: var(--white); font-family: var(--font-display); margin-bottom: var(--space-lg);">Annual Results</h4>
+
+                    <div style="display:grid; gap: var(--space-md);">
+                      <div class="stat-box">
+                        <div class="stat-box__value" style="font-size:1.4rem;" id="calc-capacity">4.0</div>
+                        <div class="stat-box__label">System Capacity (kWp)</div>
+                      </div>
+                      <div class="stat-box" style="background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.2);">
+                        <div class="stat-box__value" style="font-size:2rem; color:var(--solar-gold);" id="calc-annual">6,570</div>
+                        <div class="stat-box__label">Annual Production (kWh)</div>
+                      </div>
+                      <div style="display:grid; grid-template-columns:1fr 1fr; gap: var(--space-md);">
+                        <div class="stat-box">
+                          <div class="stat-box__value" style="color:var(--volt-green);" id="calc-savings">€1,183</div>
+                          <div class="stat-box__label">Annual Savings</div>
+                        </div>
+                        <div class="stat-box">
+                          <div class="stat-box__value" style="color:var(--electric);" id="calc-carbon">1.31</div>
+                          <div class="stat-box__label">Tonnes CO₂ Avoided</div>
+                        </div>
+                      </div>
+                      <div style="display:grid; grid-template-columns:1fr 1fr; gap: var(--space-md);">
+                        <div class="stat-box">
+                          <div class="stat-box__value" id="calc-daily">18.0</div>
+                          <div class="stat-box__label">Daily Avg (kWh)</div>
+                        </div>
+                        <div class="stat-box">
+                          <div class="stat-box__value" id="calc-monthly">548</div>
+                          <div class="stat-box__label">Monthly Avg (kWh)</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NEXT MODULE LINK -->
+          <a href="battery-storage.html" class="next-module animate-in">
+            <div>
+              <p class="eyebrow">Next Module</p>
+              <h3>Battery Storage →</h3>
+              <p style="font-size: 0.9rem;">Electrochemistry, Li-ion vs LFP, degradation modeling, and sizing for your solar system.</p>
+            </div>
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M15 30L25 20L15 10" stroke="var(--solar-gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <div class="nav__logo" style="margin-bottom: var(--space-sm);">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
+              <circle cx="14" cy="14" r="6" fill="#F59E0B"/>
+              <g stroke="#F59E0B" stroke-width="2" stroke-linecap="round">
+                <line x1="14" y1="1" x2="14" y2="5"/><line x1="14" y1="23" x2="14" y2="27"/>
+                <line x1="1" y1="14" x2="5" y2="14"/><line x1="23" y1="14" x2="27" y2="14"/>
+              </g>
+            </svg>
+            Solaris
+          </div>
+          <p>Open-source renewable energy education and simulation platform.</p>
+        </div>
+        <div class="footer__links">
+          <h4>Modules</h4>
+          <a href="pv-fundamentals.html">Solar PV Fundamentals</a>
+          <a href="battery-storage.html">Battery Storage</a>
+          <a href="grid-economics.html">Grid &amp; Economics</a>
+          <a href="simulator.html">Multi-Rooftop Simulator</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>Solaris Platform — Open Source Educational Tool</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+  // ====================================================
+  // OHM'S LAW INTERACTIVE
+  // ====================================================
+  (function() {
+    const vSlider = document.getElementById('voltage-slider');
+    const rSlider = document.getElementById('resistance-slider');
+    const vVal = document.getElementById('v-val');
+    const rVal = document.getElementById('r-val');
+    const currentResult = document.getElementById('current-result');
+    const powerResult = document.getElementById('power-result');
+    const flowLabel = document.getElementById('flow-label');
+    const powerLabel = document.getElementById('power-label');
+    const resistanceVisual = document.getElementById('resistance-visual');
+
+    function updateOhm() {
+      const V = parseFloat(vSlider.value);
+      const R = parseFloat(rSlider.value);
+      const I = V / R;
+      const P = V * I;
+
+      vVal.textContent = V;
+      rVal.textContent = R;
+      currentResult.textContent = I.toFixed(2);
+      powerResult.textContent = P.toFixed(1);
+      flowLabel.textContent = `Flow: ${I.toFixed(1)} A`;
+      powerLabel.textContent = `Power: ${P.toFixed(0)} W`;
+
+      // Visual: resize resistance block
+      const rNorm = R / 100;
+      const w = 20 + rNorm * 60;
+      resistanceVisual.setAttribute('width', w);
+      resistanceVisual.setAttribute('x', 150 - w/2);
+    }
+
+    vSlider.addEventListener('input', updateOhm);
+    rSlider.addEventListener('input', updateOhm);
+    updateOhm();
+  })();
+
+  // ====================================================
+  // P-N JUNCTION ANIMATION
+  // ====================================================
+  (function() {
+    const canvas = document.getElementById('pn-canvas');
+    const ctx = canvas.getContext('2d');
+    const sendBtn = document.getElementById('send-photon-btn');
+    const autoBtn = document.getElementById('auto-photon-btn');
+    const countDisplay = document.getElementById('electron-count');
+
+    let photons = [];
+    let electrons = [];
+    let electronCount = 0;
+    let autoMode = false;
+    let autoTimer = null;
+    const W = canvas.width;
+    const H = canvas.height;
+
+    // Junction position
+    const junctionX = W / 2;
+    const cellTop = 100;
+    const cellBottom = 300;
+    const cellLeft = 100;
+    const cellRight = 600;
+
+    function drawCell() {
+      ctx.clearRect(0, 0, W, H);
+
+      // N-type region (top/left)
+      ctx.fillStyle = '#1e3a5f';
+      ctx.fillRect(cellLeft, cellTop, junctionX - cellLeft, cellBottom - cellTop);
+
+      // P-type region (bottom/right)
+      ctx.fillStyle = '#5f1e3a';
+      ctx.fillRect(junctionX, cellTop, cellRight - junctionX, cellBottom - cellTop);
+
+      // Depletion zone
+      ctx.fillStyle = 'rgba(255,255,255,0.08)';
+      ctx.fillRect(junctionX - 25, cellTop, 50, cellBottom - cellTop);
+
+      // Electric field arrows in depletion zone
+      ctx.strokeStyle = '#F59E0B';
+      ctx.lineWidth = 1.5;
+      for (let y = cellTop + 30; y < cellBottom - 20; y += 40) {
+        ctx.beginPath();
+        ctx.moveTo(junctionX + 15, y);
+        ctx.lineTo(junctionX - 15, y);
+        ctx.stroke();
+        // arrowhead
+        ctx.beginPath();
+        ctx.moveTo(junctionX - 15, y);
+        ctx.lineTo(junctionX - 8, y - 4);
+        ctx.lineTo(junctionX - 8, y + 4);
+        ctx.fillStyle = '#F59E0B';
+        ctx.fill();
+      }
+
+      // Labels
+      ctx.font = '600 14px "Space Grotesk"';
+      ctx.fillStyle = '#06B6D4';
+      ctx.textAlign = 'center';
+      ctx.fillText('N-Type', (cellLeft + junctionX) / 2, cellTop - 15);
+      ctx.fillStyle = '#EF4444';
+      ctx.fillText('P-Type', (junctionX + cellRight) / 2, cellTop - 15);
+
+      ctx.font = '11px "JetBrains Mono"';
+      ctx.fillStyle = '#94A3B8';
+      ctx.fillText('Phosphorus doped', (cellLeft + junctionX) / 2, cellTop - 2);
+      ctx.fillText('Boron doped', (junctionX + cellRight) / 2, cellTop - 2);
+
+      // Depletion zone label
+      ctx.font = '10px "JetBrains Mono"';
+      ctx.fillStyle = '#F59E0B';
+      ctx.save();
+      ctx.translate(junctionX, (cellTop + cellBottom) / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText('E-field', 0, -30);
+      ctx.restore();
+
+      // Wire at top and bottom
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 2;
+      // Top wire
+      ctx.beginPath();
+      ctx.moveTo(cellLeft + 50, cellTop);
+      ctx.lineTo(cellLeft + 50, 60);
+      ctx.lineTo(cellRight - 50, 60);
+      ctx.lineTo(cellRight - 50, cellTop);
+      ctx.stroke();
+
+      // Light bulb symbol on wire
+      ctx.beginPath();
+      ctx.arc(W / 2, 60, 12, 0, Math.PI * 2);
+      ctx.strokeStyle = '#F59E0B';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.font = '12px sans-serif';
+      ctx.fillStyle = '#F59E0B';
+      ctx.fillText('💡', W / 2 - 7, 65);
+
+      // Sunlight label
+      ctx.font = '12px "JetBrains Mono"';
+      ctx.fillStyle = '#FDE68A';
+      ctx.textAlign = 'center';
+      ctx.fillText('☀ Sunlight (photons)', W / 2, H - 20);
+
+      // Border
+      ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(cellLeft, cellTop, cellRight - cellLeft, cellBottom - cellTop);
+    }
+
+    function spawnPhoton() {
+      const x = cellLeft + 50 + Math.random() * (cellRight - cellLeft - 100);
+      photons.push({
+        x: x,
+        y: H - 40,
+        targetY: cellTop + 20 + Math.random() * (cellBottom - cellTop - 40),
+        speed: 3 + Math.random() * 2,
+        phase: 'falling',
+        electronSpawned: false
+      });
+    }
+
+    function update() {
+      drawCell();
+
+      // Draw and update photons
+      for (let i = photons.length - 1; i >= 0; i--) {
+        const p = photons[i];
+        if (p.phase === 'falling') {
+          p.y -= p.speed;
+          // Draw photon (yellow circle with glow)
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+          ctx.fillStyle = '#FDE68A';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 10, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(253, 230, 138, 0.2)';
+          ctx.fill();
+
+          // Wavy line (photon wave)
+          ctx.strokeStyle = 'rgba(253, 230, 138, 0.3)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          for (let dy = 0; dy < 30; dy++) {
+            const wx = p.x + Math.sin((p.y + dy) * 0.3) * 4;
+            if (dy === 0) ctx.moveTo(wx, p.y + dy);
+            else ctx.lineTo(wx, p.y + dy);
+          }
+          ctx.stroke();
+
+          if (p.y <= p.targetY) {
+            p.phase = 'absorbed';
+            p.absorbTimer = 15;
+          }
+        } else if (p.phase === 'absorbed') {
+          // Flash effect
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.absorbTimer * 1.5, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(253, 230, 138, ${p.absorbTimer / 30})`;
+          ctx.fill();
+          p.absorbTimer--;
+          if (p.absorbTimer <= 0 && !p.electronSpawned) {
+            p.electronSpawned = true;
+            // Spawn electron moving to N-side (left) through wire
+            electrons.push({
+              x: p.x,
+              y: p.y,
+              phase: 'toN',
+              speed: 2 + Math.random()
+            });
+            photons.splice(i, 1);
+          }
+        }
+      }
+
+      // Draw and update electrons
+      for (let i = electrons.length - 1; i >= 0; i--) {
+        const e = electrons[i];
+
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#06B6D4';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, 8, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(6, 182, 212, 0.2)';
+        ctx.fill();
+
+        if (e.phase === 'toN') {
+          // Move left toward N-side
+          e.x -= e.speed;
+          if (e.x <= cellLeft + 50) {
+            e.phase = 'up';
+          }
+        } else if (e.phase === 'up') {
+          e.y -= e.speed;
+          if (e.y <= 60) {
+            e.phase = 'across';
+          }
+        } else if (e.phase === 'across') {
+          e.x += e.speed;
+          if (e.x >= cellRight - 50) {
+            e.phase = 'down';
+          }
+        } else if (e.phase === 'down') {
+          e.y += e.speed;
+          if (e.y >= cellTop + 20) {
+            electronCount++;
+            countDisplay.textContent = electronCount;
+            electrons.splice(i, 1);
+          }
+        }
+      }
+
+      requestAnimationFrame(update);
+    }
+
+    sendBtn.addEventListener('click', spawnPhoton);
+
+    autoBtn.addEventListener('click', () => {
+      autoMode = !autoMode;
+      autoBtn.textContent = autoMode ? '⏸ Stop' : 'Auto Mode';
+      autoBtn.classList.toggle('btn--primary', autoMode);
+      autoBtn.classList.toggle('btn--outline', !autoMode);
+
+      if (autoMode) {
+        autoTimer = setInterval(spawnPhoton, 600);
+      } else {
+        clearInterval(autoTimer);
+      }
+    });
+
+    update();
+  })();
+
+  // ====================================================
+  // I-V CURVE INTERACTIVE
+  // ====================================================
+  (function() {
+    const canvas = document.getElementById('iv-canvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+
+    const irrSlider = document.getElementById('irr-slider');
+    const tempSlider = document.getElementById('temp-slider');
+    const irrVal = document.getElementById('irr-val');
+    const tempVal = document.getElementById('temp-val');
+
+    // STC parameters (Standard Test Conditions: 1000 W/m², 25°C)
+    const Isc_stc = 10.5;  // Short circuit current
+    const Voc_stc = 42.0;  // Open circuit voltage
+    const n = 1.3;         // Ideality factor
+    const Ns = 60;         // Number of cells
+    const Vt_stc = 0.0257; // Thermal voltage at 25°C
+
+    function calcIV(irr, temp) {
+      // Adjust for irradiance
+      const Isc = Isc_stc * (irr / 1000);
+      // Adjust for temperature
+      const Voc = Voc_stc - 0.0032 * Ns * (temp - 25);
+      const Vt = 0.0257 * (273.15 + temp) / 298.15;
+
+      const points = [];
+      const pPoints = [];
+      let maxP = 0, vmpp = 0, impp = 0;
+
+      for (let v = 0; v <= Voc * 1.02; v += 0.2) {
+        // Simplified single-diode model
+        const I = Math.max(0, Isc * (1 - Math.exp((v - Voc) / (n * Ns * Vt))));
+        const P = v * I;
+        points.push({ v, i: I });
+        pPoints.push({ v, p: P });
+        if (P > maxP) {
+          maxP = P;
+          vmpp = v;
+          impp = I;
+        }
+      }
+
+      const ff = (vmpp * impp) / (Voc * Isc);
+
+      return { points, pPoints, Isc, Voc, maxP, vmpp, impp, ff };
+    }
+
+    function drawIV() {
+      const irr = parseFloat(irrSlider.value);
+      const temp = parseFloat(tempSlider.value);
+      irrVal.textContent = irr;
+      tempVal.textContent = temp;
+
+      const data = calcIV(irr, temp);
+
+      // Update displays
+      document.getElementById('isc-display').textContent = data.Isc.toFixed(1);
+      document.getElementById('voc-display').textContent = data.Voc.toFixed(1);
+      document.getElementById('pmax-display').textContent = data.maxP.toFixed(0);
+      document.getElementById('vmpp-display').textContent = data.vmpp.toFixed(1);
+      document.getElementById('impp-display').textContent = data.impp.toFixed(1);
+      document.getElementById('ff-display').textContent = data.ff.toFixed(2);
+
+      ctx.clearRect(0, 0, W, H);
+
+      const pad = { top: 30, right: 30, bottom: 50, left: 55 };
+      const pw = W - pad.left - pad.right;
+      const ph = H - pad.top - pad.bottom;
+
+      // Max scales (fixed for comparison)
+      const maxV = 50;
+      const maxI = 12;
+      const maxP = 450;
+
+      function sx(v) { return pad.left + (v / maxV) * pw; }
+      function syI(i) { return pad.top + ph - (i / maxI) * ph; }
+      function syP(p) { return pad.top + ph - (p / maxP) * ph; }
+
+      // Grid
+      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+      ctx.lineWidth = 1;
+      for (let v = 0; v <= maxV; v += 10) {
+        ctx.beginPath();
+        ctx.moveTo(sx(v), pad.top);
+        ctx.lineTo(sx(v), pad.top + ph);
+        ctx.stroke();
+      }
+      for (let i = 0; i <= maxI; i += 2) {
+        ctx.beginPath();
+        ctx.moveTo(pad.left, syI(i));
+        ctx.lineTo(pad.left + pw, syI(i));
+        ctx.stroke();
+      }
+
+      // Axes labels
+      ctx.font = '11px "JetBrains Mono"';
+      ctx.fillStyle = '#94A3B8';
+      ctx.textAlign = 'center';
+      for (let v = 0; v <= maxV; v += 10) {
+        ctx.fillText(v + 'V', sx(v), pad.top + ph + 20);
+      }
+      ctx.textAlign = 'right';
+      for (let i = 0; i <= maxI; i += 2) {
+        ctx.fillText(i + 'A', pad.left - 8, syI(i) + 4);
+      }
+
+      // Axis titles
+      ctx.textAlign = 'center';
+      ctx.fillText('Voltage (V)', W / 2, H - 5);
+      ctx.save();
+      ctx.translate(14, H / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText('Current (A)', 0, 0);
+      ctx.restore();
+
+      // P-V curve (filled area)
+      ctx.beginPath();
+      ctx.moveTo(sx(0), syP(0));
+      data.pPoints.forEach(p => ctx.lineTo(sx(p.v), syP(p.p)));
+      ctx.lineTo(sx(data.pPoints[data.pPoints.length - 1].v), syP(0));
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.08)';
+      ctx.fill();
+
+      // P-V curve line
+      ctx.beginPath();
+      data.pPoints.forEach((p, idx) => {
+        if (idx === 0) ctx.moveTo(sx(p.v), syP(p.p));
+        else ctx.lineTo(sx(p.v), syP(p.p));
+      });
+      ctx.strokeStyle = 'rgba(245,158,11,0.5)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // I-V curve (main)
+      ctx.beginPath();
+      data.points.forEach((p, idx) => {
+        if (idx === 0) ctx.moveTo(sx(p.v), syI(p.i));
+        else ctx.lineTo(sx(p.v), syI(p.i));
+      });
+      ctx.strokeStyle = '#06B6D4';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // MPP dot
+      ctx.beginPath();
+      ctx.arc(sx(data.vmpp), syI(data.impp), 7, 0, Math.PI * 2);
+      ctx.fillStyle = '#F59E0B';
+      ctx.fill();
+      ctx.strokeStyle = '#FDE68A';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // MPP label
+      ctx.font = '600 11px "JetBrains Mono"';
+      ctx.fillStyle = '#F59E0B';
+      ctx.textAlign = 'left';
+      ctx.fillText(`MPP: ${data.maxP.toFixed(0)}W`, sx(data.vmpp) + 12, syI(data.impp) - 8);
+
+      // Isc dot
+      ctx.beginPath();
+      ctx.arc(sx(0), syI(data.Isc), 5, 0, Math.PI * 2);
+      ctx.fillStyle = '#06B6D4';
+      ctx.fill();
+      ctx.font = '10px "JetBrains Mono"';
+      ctx.fillStyle = '#06B6D4';
+      ctx.textAlign = 'left';
+      ctx.fillText(`Isc: ${data.Isc.toFixed(1)}A`, sx(0) + 10, syI(data.Isc) + 4);
+
+      // Voc dot
+      ctx.beginPath();
+      ctx.arc(sx(data.Voc), syI(0), 5, 0, Math.PI * 2);
+      ctx.fillStyle = '#06B6D4';
+      ctx.fill();
+      ctx.fillText(`Voc: ${data.Voc.toFixed(1)}V`, sx(data.Voc) - 60, syI(0) - 10);
+
+      // Legend
+      ctx.font = '10px "JetBrains Mono"';
+      ctx.fillStyle = '#06B6D4';
+      ctx.fillRect(W - 120, 12, 10, 3);
+      ctx.fillText('I-V Curve', W - 106, 18);
+      ctx.fillStyle = 'rgba(245,158,11,0.6)';
+      ctx.fillRect(W - 120, 28, 10, 3);
+      ctx.fillStyle = '#F59E0B';
+      ctx.fillText('P-V Curve', W - 106, 34);
+    }
+
+    irrSlider.addEventListener('input', drawIV);
+    tempSlider.addEventListener('input', drawIV);
+    drawIV();
+  })();
+
+  // ====================================================
+  // SOLAR OUTPUT CALCULATOR
+  // ====================================================
+  (function() {
+    const ids = ['calc-panels', 'calc-wattage', 'calc-sun', 'calc-eff', 'calc-price', 'calc-co2'];
+    const els = {};
+    ids.forEach(id => els[id] = document.getElementById(id));
+
+    function updateCalc() {
+      const panels = parseFloat(els['calc-panels'].value) || 1;
+      const wattage = parseFloat(els['calc-wattage'].value) || 400;
+      const sunHours = parseFloat(els['calc-sun'].value) || 5;
+      const efficiency = (parseFloat(els['calc-eff'].value) || 80) / 100;
+      const price = parseFloat(els['calc-price'].value) || 0.18;
+      const co2Factor = parseFloat(els['calc-co2'].value) || 200;
+
+      document.getElementById('sun-val').textContent = sunHours.toFixed(1) + ' hrs';
+      document.getElementById('eff-val').textContent = (efficiency * 100).toFixed(0) + '%';
+
+      const capacityKw = (panels * wattage) / 1000;
+      const dailyKwh = capacityKw * sunHours * efficiency;
+      const annualKwh = dailyKwh * 365;
+      const monthlyKwh = annualKwh / 12;
+      const annualSavings = annualKwh * price;
+      const annualCo2 = (annualKwh * co2Factor) / 1e6; // tonnes
+
+      document.getElementById('calc-capacity').textContent = capacityKw.toFixed(1);
+      document.getElementById('calc-annual').textContent = Math.round(annualKwh).toLocaleString();
+      document.getElementById('calc-daily').textContent = dailyKwh.toFixed(1);
+      document.getElementById('calc-monthly').textContent = Math.round(monthlyKwh).toLocaleString();
+      document.getElementById('calc-savings').textContent = '€' + Math.round(annualSavings).toLocaleString();
+      document.getElementById('calc-carbon').textContent = annualCo2.toFixed(2);
+    }
+
+    ids.forEach(id => {
+      els[id].addEventListener('input', updateCalc);
+      els[id].addEventListener('change', updateCalc);
+    });
+
+    updateCalc();
+  })();
+
+  // ====================================================
+  // TABLE OF CONTENTS SCROLL TRACKING
+  // ====================================================
+  (function() {
+    const tocLinks = document.querySelectorAll('.toc a');
+    const sections = [];
+
+    tocLinks.forEach(link => {
+      const id = link.getAttribute('href').slice(1);
+      const section = document.getElementById(id);
+      if (section) sections.push({ el: section, link });
+    });
+
+    function updateTOC() {
+      let current = sections[0];
+      for (const s of sections) {
+        if (s.el.getBoundingClientRect().top <= 120) current = s;
+      }
+      tocLinks.forEach(l => l.classList.remove('active'));
+      if (current) current.link.classList.add('active');
+    }
+
+    window.addEventListener('scroll', updateTOC, { passive: true });
+    updateTOC();
+  })();
+  </script>
+</body>
+</html>

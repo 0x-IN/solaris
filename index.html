@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solaris — Renewable Energy Education & Simulation Platform</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Landing page specifics */
+    .hero__badges {
+      display: flex;
+      gap: var(--space-md);
+      margin-bottom: var(--space-2xl);
+      flex-wrap: wrap;
+    }
+    .hero__badge {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.35rem 0.9rem;
+      background: rgba(255,255,255,0.06);
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      color: var(--light);
+      font-family: var(--font-mono);
+    }
+    .hero__badge .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--volt-green);
+      animation: pulse-glow 2s infinite;
+    }
+
+    .module-card {
+      display: block;
+      text-decoration: none;
+    }
+    .module-card .card__number {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: var(--space-sm);
+      letter-spacing: 0.1em;
+    }
+    .module-card .card__arrow {
+      position: absolute;
+      top: var(--space-xl);
+      right: var(--space-xl);
+      color: var(--muted);
+      transition: all var(--duration) var(--ease-out);
+    }
+    .module-card:hover .card__arrow {
+      color: var(--solar-gold);
+      transform: translate(3px, -3px);
+    }
+
+    .vision-visual {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    .building {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .building__roof {
+      width: 100%;
+      aspect-ratio: 2/1;
+      background: var(--grad-solar);
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .building__roof::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 45%,
+        rgba(0,0,0,0.15) 45%,
+        rgba(0,0,0,0.15) 55%,
+        transparent 55%
+      );
+    }
+    .building__body {
+      width: 100%;
+      aspect-ratio: 1/1.3;
+      background: var(--steel);
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+      position: relative;
+    }
+    .building__body::before {
+      content: '';
+      position: absolute;
+      inset: 20% 25%;
+      background: rgba(6,182,212,0.3);
+      border-radius: 2px;
+    }
+    .building__label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+    }
+
+    .energy-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg) 0;
+    }
+    .energy-flow svg { width: 100%; max-width: 600px; }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .feature-list li {
+      display: flex;
+      align-items: start;
+      gap: var(--space-md);
+      font-size: 0.95rem;
+      color: var(--light);
+    }
+    .feature-list li::before {
+      content: '→';
+      color: var(--solar-gold);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .stat-highlight {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-xl);
+      text-align: center;
+      padding: var(--space-3xl) 0;
+    }
+    .stat-highlight__item h3 {
+      font-size: 2.5rem;
+      background: var(--grad-solar);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: var(--space-xs);
+    }
+    .stat-highlight__item p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== NAVIGATION ====== -->
+  <nav class="nav" role="navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14" cy="14" r="6" fill="#F59E0B"/>
+          <g stroke="#F59E0B" stroke-width="2" stroke-linecap="round">
+            <line x1="14" y1="1" x2="14" y2="5"/>
+            <line x1="14" y1="23" x2="14" y2="27"/>
+            <line x1="1" y1="14" x2="5" y2="14"/>
+            <line x1="23" y1="14" x2="27" y2="14"/>
+            <line x1="4.8" y1="4.8" x2="7.6" y2="7.6"/>
+            <line x1="20.4" y1="20.4" x2="23.2" y2="23.2"/>
+            <line x1="4.8" y1="23.2" x2="7.6" y2="20.4"/>
+            <line x1="20.4" y1="7.6" x2="23.2" y2="4.8"/>
+          </g>
+        </svg>
+        Solaris
+      </a>
+      <ul class="nav__links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="pages/pv-fundamentals.html">Solar PV</a></li>
+        <li><a href="pages/battery-storage.html">Batteries</a></li>
+        <li><a href="pages/grid-economics.html">Grid &amp; Economics</a></li>
+        <li><a href="pages/simulator.html" class="nav__cta">Simulator</a></li>
+      </ul>
+      <button class="nav__toggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ====== HERO ====== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero__content">
+        <div class="hero__badges">
+          <div class="hero__badge"><span class="dot"></span> Open Source</div>
+          <div class="hero__badge">v1.0 — Solar PV</div>
+        </div>
+        <h1>Understand <span>Solar Energy</span> from Electrons to Earnings</h1>
+        <p>A free, interactive platform that teaches renewable energy from absolute zero — what electricity actually is, how photovoltaic cells convert sunlight to power, and how to model multi-rooftop solar communities that trade energy and generate carbon credits.</p>
+        <div style="display: flex; gap: var(--space-md); flex-wrap: wrap;">
+          <a href="pages/pv-fundamentals.html" class="btn btn--primary">
+            Start Learning
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="pages/simulator.html" class="btn btn--outline">Open Simulator</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Decorative SVG -->
+    <div class="hero__visual">
+      <svg viewBox="0 0 500 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Sun -->
+        <circle cx="100" cy="80" r="40" fill="#F59E0B" opacity="0.9"/>
+        <circle cx="100" cy="80" r="55" stroke="#F59E0B" stroke-width="1" opacity="0.2"/>
+        <circle cx="100" cy="80" r="70" stroke="#F59E0B" stroke-width="0.5" opacity="0.1"/>
+
+        <!-- Rays -->
+        <g stroke="#FDE68A" stroke-width="1.5" opacity="0.4">
+          <line x1="140" y1="95" x2="200" y2="130">
+            <animate attributeName="opacity" values="0.2;0.6;0.2" dur="3s" repeatCount="indefinite"/>
+          </line>
+          <line x1="145" y1="105" x2="220" y2="160">
+            <animate attributeName="opacity" values="0.3;0.7;0.3" dur="2.5s" repeatCount="indefinite"/>
+          </line>
+          <line x1="135" y1="115" x2="190" y2="170">
+            <animate attributeName="opacity" values="0.2;0.5;0.2" dur="3.5s" repeatCount="indefinite"/>
+          </line>
+        </g>
+
+        <!-- Solar Panel -->
+        <g transform="translate(180, 140) rotate(-15)">
+          <rect width="160" height="100" rx="4" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+          <!-- Grid lines -->
+          <line x1="40" y1="0" x2="40" y2="100" stroke="#334155" stroke-width="1"/>
+          <line x1="80" y1="0" x2="80" y2="100" stroke="#334155" stroke-width="1"/>
+          <line x1="120" y1="0" x2="120" y2="100" stroke="#334155" stroke-width="1"/>
+          <line x1="0" y1="33" x2="160" y2="33" stroke="#334155" stroke-width="1"/>
+          <line x1="0" y1="66" x2="160" y2="66" stroke="#334155" stroke-width="1"/>
+          <!-- Cells -->
+          <rect x="2" y="2" width="36" height="30" rx="2" fill="#0E7490" opacity="0.6"/>
+          <rect x="42" y="2" width="36" height="30" rx="2" fill="#0E7490" opacity="0.5"/>
+          <rect x="82" y="2" width="36" height="30" rx="2" fill="#0E7490" opacity="0.7"/>
+          <rect x="122" y="2" width="36" height="30" rx="2" fill="#0E7490" opacity="0.5"/>
+          <rect x="2" y="35" width="36" height="30" rx="2" fill="#0E7490" opacity="0.5"/>
+          <rect x="42" y="35" width="36" height="30" rx="2" fill="#0E7490" opacity="0.6"/>
+          <rect x="82" y="35" width="36" height="30" rx="2" fill="#0E7490" opacity="0.5"/>
+          <rect x="122" y="35" width="36" height="30" rx="2" fill="#0E7490" opacity="0.7"/>
+          <rect x="2" y="68" width="36" height="30" rx="2" fill="#0E7490" opacity="0.7"/>
+          <rect x="42" y="68" width="36" height="30" rx="2" fill="#0E7490" opacity="0.5"/>
+          <rect x="82" y="68" width="36" height="30" rx="2" fill="#0E7490" opacity="0.6"/>
+          <rect x="122" y="68" width="36" height="30" rx="2" fill="#0E7490" opacity="0.5"/>
+        </g>
+
+        <!-- Wire from panel -->
+        <path d="M 300 250 C 300 280, 320 300, 360 300" stroke="#06B6D4" stroke-width="2" fill="none" stroke-dasharray="6 4">
+          <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.5s" repeatCount="indefinite"/>
+        </path>
+
+        <!-- Battery -->
+        <rect x="360" y="275" width="60" height="50" rx="6" fill="#1E293B" stroke="#10B981" stroke-width="2"/>
+        <rect x="382" y="268" width="16" height="8" rx="3" fill="#10B981"/>
+        <rect x="368" y="290" width="20" height="20" rx="2" fill="#10B981" opacity="0.6">
+          <animate attributeName="height" values="8;20;8" dur="3s" repeatCount="indefinite"/>
+          <animate attributeName="y" values="302;290;302" dur="3s" repeatCount="indefinite"/>
+        </rect>
+
+        <!-- House -->
+        <polygon points="200,350 200,380 280,380 280,350 240,320" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+        <rect x="230" y="355" width="20" height="25" rx="2" fill="#F59E0B" opacity="0.4"/>
+
+        <!-- Grid tower -->
+        <g transform="translate(430, 280)">
+          <line x1="20" y1="0" x2="20" y2="80" stroke="#64748B" stroke-width="3"/>
+          <line x1="5" y1="15" x2="35" y2="15" stroke="#64748B" stroke-width="2"/>
+          <line x1="8" y1="35" x2="32" y2="35" stroke="#64748B" stroke-width="2"/>
+          <line x1="10" y1="55" x2="30" y2="55" stroke="#64748B" stroke-width="2"/>
+          <circle cx="20" cy="10" r="4" fill="#EF4444" opacity="0.6">
+            <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+
+        <!-- Labels -->
+        <text x="100" y="145" text-anchor="middle" fill="#94A3B8" font-family="Inter" font-size="11">Sunlight</text>
+        <text x="260" y="260" text-anchor="middle" fill="#94A3B8" font-family="Inter" font-size="11">PV Panel</text>
+        <text x="390" y="340" text-anchor="middle" fill="#94A3B8" font-family="Inter" font-size="11">Battery</text>
+        <text x="240" y="398" text-anchor="middle" fill="#94A3B8" font-family="Inter" font-size="11">Home</text>
+        <text x="450" y="375" text-anchor="middle" fill="#94A3B8" font-family="Inter" font-size="11">Grid</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ====== KEY STATS ====== -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="stat-highlight animate-in">
+        <div class="stat-highlight__item">
+          <h3>5+</h3>
+          <p>Interactive learning modules from basics to advanced</p>
+        </div>
+        <div class="stat-highlight__item">
+          <h3>100%</h3>
+          <p>Client-side simulations — no server, no cost, fully private</p>
+        </div>
+        <div class="stat-highlight__item">
+          <h3>10</h3>
+          <p>Buildings modeled in the multi-rooftop sharing simulator</p>
+        </div>
+        <div class="stat-highlight__item">
+          <h3>€/kWh</h3>
+          <p>Real Spanish tariff data for accurate financial modeling</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== LEARNING MODULES ====== -->
+  <section class="section section--darker" id="modules">
+    <div class="container">
+      <div class="section-header animate-in">
+        <p class="eyebrow">Curriculum</p>
+        <h2>From "What is Voltage?" to Carbon Credit Trading</h2>
+        <p>Each module builds on the last. Start anywhere — every concept links back to its fundamentals so you never get lost.</p>
+      </div>
+
+      <div class="grid grid--3 stagger">
+        <!-- Module 1: PV -->
+        <a href="pages/pv-fundamentals.html" class="module-card card animate-in">
+          <div class="card__arrow">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 15L15 5M15 5H8M15 5v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="card__icon card__icon--gold">☀️</div>
+          <p class="card__number">MODULE 01</p>
+          <h3>Solar PV Fundamentals</h3>
+          <p>Electricity basics, the photoelectric effect, P-N junctions, panel types, efficiency, I-V curves, system design.</p>
+          <span class="card__tag card__tag--ready">Available Now</span>
+        </a>
+
+        <!-- Module 2: Batteries -->
+        <a href="pages/battery-storage.html" class="module-card card animate-in">
+          <div class="card__arrow">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 15L15 5M15 5H8M15 5v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="card__icon card__icon--green">🔋</div>
+          <p class="card__number">MODULE 02</p>
+          <h3>Battery Storage</h3>
+          <p>Electrochemistry, Li-ion vs LFP vs flow batteries, degradation modeling, C-rates, round-trip efficiency, sizing.</p>
+          <span class="card__tag card__tag--soon">Coming Soon</span>
+        </a>
+
+        <!-- Module 3: Grid -->
+        <a href="pages/grid-economics.html" class="module-card card animate-in">
+          <div class="card__arrow">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 15L15 5M15 5H8M15 5v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="card__icon card__icon--cyan">⚡</div>
+          <p class="card__number">MODULE 03</p>
+          <h3>Grid &amp; Economics</h3>
+          <p>Power transmission, Spanish tariffs (PVPC), net metering, LCOE, payback modeling, feed-in vs self-consumption.</p>
+          <span class="card__tag card__tag--soon">Coming Soon</span>
+        </a>
+
+        <!-- Module 4: Simulator -->
+        <a href="pages/simulator.html" class="module-card card animate-in">
+          <div class="card__arrow">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 15L15 5M15 5H8M15 5v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="card__icon card__icon--gold">🏘️</div>
+          <p class="card__number">MODULE 04</p>
+          <h3>Multi-Rooftop Simulator</h3>
+          <p>10-building community model with peer-to-peer energy sharing, battery dispatch, grid export, and revenue optimization.</p>
+          <span class="card__tag card__tag--soon">Coming Soon</span>
+        </a>
+
+        <!-- Module 5: Carbon -->
+        <a href="#" class="module-card card animate-in">
+          <div class="card__arrow">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 15L15 5M15 5H8M15 5v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="card__icon card__icon--green">🌍</div>
+          <p class="card__number">MODULE 05</p>
+          <h3>Carbon Credits</h3>
+          <p>CO₂ displacement calculation, EU ETS pricing, aggregation for collective residential schemes, Guarantees of Origin.</p>
+          <span class="card__tag card__tag--planned">Planned</span>
+        </a>
+
+        <!-- Module 6: Wind -->
+        <a href="#" class="module-card card animate-in">
+          <div class="card__arrow">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 15L15 5M15 5H8M15 5v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="card__icon card__icon--cyan">💨</div>
+          <p class="card__number">MODULE 06</p>
+          <h3>Wind Energy</h3>
+          <p>Aerodynamics, HAWT vs VAWT, Betz limit, rooftop micro-turbines, capacity factors, hybrid solar+wind systems.</p>
+          <span class="card__tag card__tag--planned">Planned</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== THE VISION ====== -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="teach-block animate-in">
+        <div class="teach-block__header">
+          <p class="eyebrow">The Concept</p>
+          <h2>Multi-Rooftop Solar Community</h2>
+        </div>
+        <div class="teach-block__body">
+          <div class="teach-block__split">
+            <div>
+              <p style="margin-bottom: var(--space-lg);">Imagine 10 apartment buildings in Madrid, each with rooftop solar panels and shared battery storage. When Building 3 produces more energy than it consumes at noon, instead of selling that surplus to the grid at a low feed-in rate, it sells directly to Building 7 — which is running air conditioning at full blast.</p>
+              <p style="margin-bottom: var(--space-xl);">The community earns more than individual buildings selling to the grid, residents pay less than grid rates, and the collective carbon displacement can be aggregated into tradeable credits under Spain's collective self-consumption framework (RD 244/2019).</p>
+              <ul class="feature-list">
+                <li>Peer-to-peer energy trading between buildings at community rates</li>
+                <li>Shared battery dispatch optimized for peak tariff avoidance</li>
+                <li>EV charging stations as additional revenue streams</li>
+                <li>Aggregated carbon credit generation for the collective</li>
+                <li>Zero CapEx models — monthly subscription rooftop solar</li>
+              </ul>
+            </div>
+            <div>
+              <div class="vision-visual" style="margin-bottom: var(--space-xl);">
+                <div class="building"><div class="building__roof"></div><div class="building__body"></div><div class="building__label">B1</div></div>
+                <div class="building"><div class="building__roof"></div><div class="building__body"></div><div class="building__label">B2</div></div>
+                <div class="building"><div class="building__roof"></div><div class="building__body"></div><div class="building__label">B3</div></div>
+                <div class="building"><div class="building__roof"></div><div class="building__body"></div><div class="building__label">B4</div></div>
+                <div class="building"><div class="building__roof"></div><div class="building__body"></div><div class="building__label">B5</div></div>
+                <div class="building"><div class="building__roof"></div><div class="building__body"></div><div class="building__label">B6</div></div>
+                <div class="building"><div class="building__roof"></div><div class="building__body"></div><div class="building__label">B7</div></div>
+                <div class="building"><div class="building__roof"></div><div class="building__body"></div><div class="building__label">B8</div></div>
+                <div class="building"><div class="building__roof"></div><div class="building__body"></div><div class="building__label">B9</div></div>
+                <div class="building"><div class="building__roof"></div><div class="building__body"></div><div class="building__label">B10</div></div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-box">
+                  <div class="stat-box__value" style="color: var(--solar-gold);">~30%</div>
+                  <div class="stat-box__label">Higher revenue vs individual grid export</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box__value" style="color: var(--volt-green);">~15%</div>
+                  <div class="stat-box__label">Lower cost for energy consumers</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== HOW TO USE ====== -->
+  <section class="section section--darker">
+    <div class="container">
+      <div class="section-header animate-in">
+        <p class="eyebrow">How It Works</p>
+        <h2>Learn, Model, Optimize</h2>
+        <p>Three ways to use this platform, depending on where you are in your renewable energy journey.</p>
+      </div>
+
+      <div class="grid grid--3 stagger">
+        <div class="card animate-in" style="border-top: 3px solid var(--solar-gold);">
+          <h3>📖 Learn</h3>
+          <p style="margin-top: var(--space-md);">Work through the interactive modules at your own pace. Every concept is explained from first principles with visual diagrams and live calculators. No engineering background required.</p>
+        </div>
+        <div class="card animate-in" style="border-top: 3px solid var(--electric);">
+          <h3>🔧 Model</h3>
+          <p style="margin-top: var(--space-md);">Plug in your own numbers — panel count, battery capacity, local tariffs, consumption profiles — and watch the simulation compute energy flows, storage cycles, and financial returns hour by hour.</p>
+        </div>
+        <div class="card animate-in" style="border-top: 3px solid var(--volt-green);">
+          <h3>💰 Optimize</h3>
+          <p style="margin-top: var(--space-md);">Compare scenarios: grid-only export vs peer-to-peer trading, with and without batteries, EV charging revenue, carbon credit aggregation. Find the configuration that maximizes your community's return.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <div class="nav__logo" style="margin-bottom: var(--space-sm);">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
+              <circle cx="14" cy="14" r="6" fill="#F59E0B"/>
+              <g stroke="#F59E0B" stroke-width="2" stroke-linecap="round">
+                <line x1="14" y1="1" x2="14" y2="5"/><line x1="14" y1="23" x2="14" y2="27"/>
+                <line x1="1" y1="14" x2="5" y2="14"/><line x1="23" y1="14" x2="27" y2="14"/>
+              </g>
+            </svg>
+            Solaris
+          </div>
+          <p>Open-source renewable energy education and simulation platform. Built for MBA students, entrepreneurs, and anyone curious about solar.</p>
+        </div>
+        <div class="footer__links">
+          <h4>Modules</h4>
+          <a href="pages/pv-fundamentals.html">Solar PV Fundamentals</a>
+          <a href="pages/battery-storage.html">Battery Storage</a>
+          <a href="pages/grid-economics.html">Grid &amp; Economics</a>
+          <a href="pages/simulator.html">Multi-Rooftop Simulator</a>
+        </div>
+        <div class="footer__links">
+          <h4>Resources</h4>
+          <a href="#">GitHub Repository</a>
+          <a href="#">Data Sources</a>
+          <a href="#">API Documentation</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>Solaris Platform — Open Source Educational Tool. Built with ☀️ for a cleaner energy future.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

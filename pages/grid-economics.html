@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid &amp; Economics — Solaris</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .coming-soon {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: var(--grad-hero);
+    }
+    .coming-soon__inner { max-width: 560px; }
+    .coming-soon h1 { margin-bottom: var(--space-lg); }
+    .coming-soon p { margin: 0 auto var(--space-xl); }
+    .coming-soon .module-list {
+      text-align: left;
+      background: var(--slate);
+      border-radius: var(--radius-lg);
+      padding: var(--space-2xl);
+      margin-top: var(--space-xl);
+    }
+    .coming-soon .module-list h4 {
+      color: var(--solar-gold);
+      margin-bottom: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .coming-soon .module-list p {
+      font-size: 0.9rem;
+      margin-bottom: var(--space-md);
+      padding-left: var(--space-lg);
+      border-left: 2px solid var(--steel);
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav scrolled" role="navigation">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__logo">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14" cy="14" r="6" fill="#F59E0B"/>
+          <g stroke="#F59E0B" stroke-width="2" stroke-linecap="round">
+            <line x1="14" y1="1" x2="14" y2="5"/><line x1="14" y1="23" x2="14" y2="27"/>
+            <line x1="1" y1="14" x2="5" y2="14"/><line x1="23" y1="14" x2="27" y2="14"/>
+            <line x1="4.8" y1="4.8" x2="7.6" y2="7.6"/><line x1="20.4" y1="20.4" x2="23.2" y2="23.2"/>
+            <line x1="4.8" y1="23.2" x2="7.6" y2="20.4"/><line x1="20.4" y1="7.6" x2="23.2" y2="4.8"/>
+          </g>
+        </svg>
+        Solaris
+      </a>
+      <ul class="nav__links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="pv-fundamentals.html">Solar PV</a></li>
+        <li><a href="battery-storage.html">Batteries</a></li>
+        <li><a href="grid-economics.html" class="active">Grid &amp; Economics</a></li>
+        <li><a href="simulator.html" class="nav__cta">Simulator</a></li>
+      </ul>
+      <button class="nav__toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <section class="coming-soon">
+    <div class="coming-soon__inner">
+      <p class="eyebrow">Module 03 — Coming Soon</p>
+      <h1>⚡ Grid &amp; <span style="color: var(--electric);">Economics</span></h1>
+      <p>How the electrical grid works, Spanish tariff structures, and financial modeling for solar investments. Currently under development.</p>
+      <a href="pv-fundamentals.html" class="btn btn--primary">← Back to Solar PV</a>
+
+      <div class="module-list">
+        <h4>Planned Topics</h4>
+        <p><strong style="color:var(--white)">How the Grid Works</strong> — Generation, transmission (high voltage), distribution, step-up/step-down transformers</p>
+        <p><strong style="color:var(--white)">Spanish Electricity Market</strong> — PVPC regulated tariff, free market tariffs, time-of-use periods, surplus compensation (RD 244/2019)</p>
+        <p><strong style="color:var(--white)">Collective Self-Consumption</strong> — Legal framework, static vs dynamic distribution coefficients, distance limits</p>
+        <p><strong style="color:var(--white)">Financial Metrics</strong> — LCOE, payback period, NPV, IRR, WACC, sensitivity analysis</p>
+        <p><strong style="color:var(--white)">Zero CapEx Models</strong> — PPA structures, leasing, monthly subscription solar, risk allocation</p>
+        <p><strong style="color:var(--white)">Carbon Credit Economics</strong> — EU ETS pricing, voluntary carbon markets, Guarantees of Origin, aggregation mechanisms</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
